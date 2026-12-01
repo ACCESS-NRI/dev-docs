@@ -12,7 +12,7 @@ Contains object files and attributes
 Create: `ar [<flags>] <archive-name> <object-files>+`
 
 Link: `gcc -o <executable> <object-files> -L<dir> -l<archive-name>`
-  * Executable contain all the symbols from the archive that are required. i.e. 'undefined symbols are resolved'.
+* Executable contain all the symbols from the archive that are required. i.e. 'undefined symbols are resolved'.
 
 ### Shared libraries (.so)
 

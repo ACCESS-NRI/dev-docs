@@ -132,6 +132,8 @@ markdown_extensions:
       permalink_title: Copy permalink to clipboard
   - pymdownx.magiclink # Converts bare URLs into links (https://facelessuser.github.io/pymdown-extensions/extensions/magiclink/)
   - github-callouts # Renders GitHub alerts (e.g. "> [!NOTE]") as admonitions (https://github.com/oprypin/markdown-callouts#github-style-callouts)
+  - mdx_truly_sane_lists: # Allows nested lists with 2-space indents, like GitHub (https://github.com/radude/mdx_truly_sane_lists)
+      nested_indent: 2
 
 
 #!!! IMPORTANT !!! Order of plugins matters. Some plugins need to be listed before others to work correctly.
@@ -169,6 +171,7 @@ plugins:
 
 hooks:
   - hooks/hide_pages_url_segment.py # Automatically hides the "/pages" URL segment for pages inside the "pages" directory
+  - hooks/breakless_lists.py # Allows lists without a blank line before them, like on GitHub (uses https://github.com/adamb70/mdx-breakless-lists)
 
 copyright: Copyright &copy; 2026 ACCESS-NRI
 # Note: there is no need to update the copyright year (https://stackoverflow.com/questions/2390230/do-copyright-dates-need-to-be-updated/2391555#2391555)
