@@ -161,7 +161,8 @@ plugins:
       redirect_maps:
   - resolve-absolute-urls: # Resolves absolute URLs (https://github.com/ACCESS-NRI/mkdocs_resolve_absolute_urls_plugin#mkdocs-resolve-absolute-urls-plugin)
       url_versioning_scheme: single_version_without_translations
-  - macros # Enables jinja2 templating (https://mkdocs-macros-plugin.readthedocs.io/en/latest/)
+  - macros: # Enables jinja2 templating (https://mkdocs-macros-plugin.readthedocs.io/en/latest/)
+      render_by_default: false # Only render pages with "render_macros: true" in their front matter, so that "${{ ... }}" GitHub Actions expressions are left untouched
   - include-markdown # Enables including external markdown files in a document (https://github.com/mondeja/mkdocs-include-markdown-plugin#mkdocs-include-markdown-plugin)
 
 hooks:
