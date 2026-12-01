@@ -130,6 +130,8 @@ markdown_extensions:
       title: On this page
       permalink: true
       permalink_title: Copy permalink to clipboard
+  - pymdownx.magiclink # Converts bare URLs into links (https://facelessuser.github.io/pymdown-extensions/extensions/magiclink/)
+  - github-callouts # Renders GitHub alerts (e.g. "> [!NOTE]") as admonitions (https://github.com/oprypin/markdown-callouts#github-style-callouts)
 
 
 #!!! IMPORTANT !!! Order of plugins matters. Some plugins need to be listed before others to work correctly.
