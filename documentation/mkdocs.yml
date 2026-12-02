@@ -169,7 +169,7 @@ plugins:
 
 hooks:
   - hooks/hide_pages_url_segment.py # Automatically hides the "/pages" URL segment for pages inside the "pages" directory
-  - hooks/breakless_lists.py # Allows lists without a blank line before them, like on GitHub (uses https://github.com/adamb70/mdx-breakless-lists)
+  - hooks/breakless_lists.py # Allows lists without a blank line before them, like on GitHub
 
 copyright: Copyright &copy; 2026 ACCESS-NRI
 # Note: there is no need to update the copyright year (https://stackoverflow.com/questions/2390230/do-copyright-dates-need-to-be-updated/2391555#2391555)
