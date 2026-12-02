@@ -132,8 +132,6 @@ markdown_extensions:
       permalink_title: Copy permalink to clipboard
   - pymdownx.magiclink # Converts bare URLs into links (https://facelessuser.github.io/pymdown-extensions/extensions/magiclink/)
   - github-callouts # Renders GitHub alerts (e.g. "> [!NOTE]") as admonitions (https://github.com/oprypin/markdown-callouts#github-style-callouts)
-  - mdx_truly_sane_lists: # Allows nested lists with 2-space indents, like GitHub (https://github.com/radude/mdx_truly_sane_lists)
-      nested_indent: 2
 
 
 #!!! IMPORTANT !!! Order of plugins matters. Some plugins need to be listed before others to work correctly.

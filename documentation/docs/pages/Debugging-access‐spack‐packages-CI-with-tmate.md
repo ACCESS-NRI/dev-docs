@@ -43,7 +43,7 @@ cat /tmp/artifact-output/job_outputs.json | jq .template_value
 ### Important Locations in `/tmp`:
 - The environment that installed the manifest is named `default`. Manifest information is under `/opt/environments/default`.
 - **`/tmp/root/spack-stage/`**: This is where Spack actually builds the packages.
-  - If a build fails, you can `cd` into the relevant subfolder here to see the patched source code and build logs.
+    - If a build fails, you can `cd` into the relevant subfolder here to see the patched source code and build logs.
 
 ### Essential Commands:
 - **Activate Spack**:

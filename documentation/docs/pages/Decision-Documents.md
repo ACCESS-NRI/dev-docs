@@ -34,7 +34,7 @@ See [related issue where these guidelines were discussed](https://github.com/ACC
 - Avoiding `git` tag `REF`s in `@git.REF` avoids confusion and formulations like `@git.8.7.0=8.6.0` when tags and versions look almost the same.
 - Default infinity version makes it not *necessary* to specify a RHS version. It will always default to `stable`, the most recent version of the package for the specified `spack-packages` version.
 - There are six possible infinity versions: 
-  - `develop > main > master > head > trunk > stable`. 
+    - `develop > main > master > head > trunk > stable`. 
   `develop`, `main`, `master` and `head` already have `git` connotations, and `trunk` has meaning in `svn`-land, so `stable` is the choice for non-numeric infinity version .
 - Using full git commit hashes ensures there are never collision hashes. Full hashes are the [only trusted `git` method recommended by spack](https://spack.readthedocs.io/en/latest/packaging_guide_creation.html#git). For consistency and to avoid confusion full hashes should be used in all contexts: spack package recipes and MDR manifest files.
 

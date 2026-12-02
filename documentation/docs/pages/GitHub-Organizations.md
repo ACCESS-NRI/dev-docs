@@ -15,25 +15,25 @@ The goals of this approach are to improve security, clarify responsibilities, an
 ### Policy
 
 1. Repository Administration
-   - Each repository must have at least two individual admins (not teams).
-   - Repository admins are responsible for managing user permissions for their repositories.
+    - Each repository must have at least two individual admins (not teams).
+    - Repository admins are responsible for managing user permissions for their repositories.
 2. Default Access
-   - All staff members are only granted read-only access to all repositories by default.
+    - All staff members are only granted read-only access to all repositories by default.
 3. Repository Creation
-   - Only organization admins can create new repositories.
-   - Requests for new repositories should be addressed to the ACCESS-NRI GitHub management group (see Communication channels bellow)
-   - Once a repository is created, organisation admins will assign initial repository admins.
+    - Only organization admins can create new repositories.
+    - Requests for new repositories should be addressed to the ACCESS-NRI GitHub management group (see Communication channels bellow)
+    - Once a repository is created, organisation admins will assign initial repository admins.
 
 ### Roles and Responsibilities
 - Repository Admins
-  - Manage access permissions for their repository.
-  - Decide who has write or maintainer privileges.
-  - Ensure repository policies and best practices are followed.
-  - Act as the final authority for changes in their repository.
+    - Manage access permissions for their repository.
+    - Decide who has write or maintainer privileges.
+    - Ensure repository policies and best practices are followed.
+    - Act as the final authority for changes in their repository.
 - Organisation Admins
-  - Create new repositories.
-  - Assign initial repository admins.
-  - Provide support and guidance on organisational policies.
+    - Create new repositories.
+    - Assign initial repository admins.
+    - Provide support and guidance on organisational policies.
 
 ### Benefits of this Structure
 - Improved Security: Reduces risks from mistakes or compromised accounts by limiting default permissions.
@@ -46,9 +46,9 @@ The goals of this approach are to improve security, clarify responsibilities, an
 
 - Requests, questions and announcement regarding the GitHub management should be done on the ["GitHub Management" channel](https://access-nri.zulipchat.com/#narrow/channel/473028-GitHub-Management) on Zulip.
 - Requests and questions regarding specific repositories can be done:
-  - using the ["GitHub Management" channel](https://access-nri.zulipchat.com/#narrow/channel/473028-GitHub-Management) on Zulip. In that case, make sure you use the appropriate topics or create a new one with an approprate title.
-  - By creating a GitHub issue in the appropriate repository.
-  - By directly contacting the repository administrators on Zulip or via email. This should only be done if the administrators have added information about how to contact them in the repository's Readme.
+    - using the ["GitHub Management" channel](https://access-nri.zulipchat.com/#narrow/channel/473028-GitHub-Management) on Zulip. In that case, make sure you use the appropriate topics or create a new one with an approprate title.
+    - By creating a GitHub issue in the appropriate repository.
+    - By directly contacting the repository administrators on Zulip or via email. This should only be done if the administrators have added information about how to contact them in the repository's Readme.
 
 
 ## Topic tags

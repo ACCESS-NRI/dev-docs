@@ -337,9 +337,9 @@ This can be simplified to the step level, if you don't want to make it it's own 
 To use the action above, you need to:
 
 1. Generate an [Anaconda token](https://github.com/ACCESS-NRI/action-build-and-upload-conda-packages?tab=readme-ov-file#anaconda-token) by logging into Anaconda.org, switching to the `accessnri` account and going to "Settings" -> "Access".  
-   - Call your new token something like `mypackagename publish`
-   - Set read and write access
-   - Set the expiration date to some time in the distant future (e.g. 5 years)
+    - Call your new token something like `mypackagename publish`
+    - Set read and write access
+    - Set the expiration date to some time in the distant future (e.g. 5 years)
 2. Add the generated token as a GitHub Secret content within the GitHub repo under _Settings -> Secrets and variables -> Actions -> New repository secret_. Call the new Secret `ANACONDA_TOKEN`.
 3. Add `accessnri` as a GitHub Variables content within the GitHub repo under _Settings -> Secrets and variables -> Actions -> Variables tab --> New repository variable_. Call the new Variable `ANACONDA_USER`.
 

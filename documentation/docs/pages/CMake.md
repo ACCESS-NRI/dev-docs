@@ -16,14 +16,14 @@ This talk given by Daniel Pfeifer gives a great introduction to the topic:
 Here are examples where we have done this at ACCESS-NRI:
 
 - [ACCESS-OM3][access-om3] (deprecated):
-  - See [CMakeLists.txt][access-om3-cmakeliststxt], [AccessOM3Config.cmake.in][access-om3-config-cmake]
+    - See [CMakeLists.txt][access-om3-cmakeliststxt], [AccessOM3Config.cmake.in][access-om3-config-cmake]
 - [access3-share][access3-share]:
-  - See  [Access3LibInstall.cmake][access3-lib-install], [Access3ShareConfig.cmake.in][access3-share-config-cmake]
+    - See  [Access3LibInstall.cmake][access3-lib-install], [Access3ShareConfig.cmake.in][access3-share-config-cmake]
 
 Other useful material:
 
 - [CMake: Importing and Exporting Guide][cmake-importing-exporting-guide]
-  - Examples from the tutorial can be found in the [CMake GitLab repository][cmake-importing-exporting-guide-examples].
+    - Examples from the tutorial can be found in the [CMake GitLab repository][cmake-importing-exporting-guide-examples].
 - [It's Time To Do CMake Right](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/)
 
 ### What is `find_dependency` and why do we need it?
@@ -58,8 +58,8 @@ Relocatability has the benefit that the installed package will not break if the 
 Common pitfalls which break relocatability:
 
 1. **Hardcoded paths to third-party dependencies**
-   - Be careful to not populate any properties which may contain paths, such as [`INTERFACE_INCLUDE_DIRECTORIES`][cmake-interface-include-directories] and [`INTERFACE_LINK_LIBRARIES`][cmake-interface-link-libraries] (see [target usage requirements][cmake-target-usage-requirements] for more details), with paths relevant to dependencies. This will result in hard coded paths to dependencies for your exported targets.
-   - This can happen when using variables such as `Foo_LIBRARIES` or `Foo_INCLUDE_DIRS` to link against third party dependencies. Instead, link against a `Foo` imported target with [`target_link_libraries`][cmake-target-link-libraries] to avoid populating paths to dependencies in the exported targets. However, this may not always be possible and the CMake manual suggests two workarounds [here](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#creating-relocatable-packages:~:text=Unfortunately%20many%20modules,package%20is%20installed.).
+    - Be careful to not populate any properties which may contain paths, such as [`INTERFACE_INCLUDE_DIRECTORIES`][cmake-interface-include-directories] and [`INTERFACE_LINK_LIBRARIES`][cmake-interface-link-libraries] (see [target usage requirements][cmake-target-usage-requirements] for more details), with paths relevant to dependencies. This will result in hard coded paths to dependencies for your exported targets.
+    - This can happen when using variables such as `Foo_LIBRARIES` or `Foo_INCLUDE_DIRS` to link against third party dependencies. Instead, link against a `Foo` imported target with [`target_link_libraries`][cmake-target-link-libraries] to avoid populating paths to dependencies in the exported targets. However, this may not always be possible and the CMake manual suggests two workarounds [here](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#creating-relocatable-packages:~:text=Unfortunately%20many%20modules,package%20is%20installed.).
 
 [daniel-pfeifer-effective-cmake]: https://youtu.be/bsXLMQ6WgIk?t=1779
 [cmake-importing-exporting-guide]: https://cmake.org/cmake/help/latest/guide/importing-exporting/index.html
