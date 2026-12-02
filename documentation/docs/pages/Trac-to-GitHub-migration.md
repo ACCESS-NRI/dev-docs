@@ -20,29 +20,29 @@ These steps are described in more detail below.
 For the migration of CABLE Trac from https://trac.nci.org.au/trac/cable to https://github.com/CABLE-LSM/CABLE-Trac the following permissions are needed, at the minimum:
 1. Permission to migrate from CABLE Subversion and CABLE Trac.
 
-   Ensure that you can use an NCI userid with 
-   1. SSH login permission to trac.nci.org.au
-   1. File system permissions on trac.nci.org.au to Apache, Subversion and Trac directories such as
-      ```
-      /data/backups/svn
-      /data/httpd/default/html/svn
-      /data/svn
-      /usr/lib64/python2.7/site-packages/svn
-      /usr/lib/python2.7/site-packages/tracopt/versioncontrol/svn
-      /var/www.old/html/svn
-      ```
-      ```
-      /data/backups/trac
-      /data/httpd/trac
-      /data/httpd/usage/trac
-      /data/trac
-      /etc/trac
-      /usr/lib/python2.7/site-packages/trac
-      /usr/share/trac
-      ```
+    Ensure that you can use an NCI userid with 
+    1. SSH login permission to trac.nci.org.au
+    1. File system permissions on trac.nci.org.au to Apache, Subversion and Trac directories such as
+        ```
+        /data/backups/svn
+        /data/httpd/default/html/svn
+        /data/svn
+        /usr/lib64/python2.7/site-packages/svn
+        /usr/lib/python2.7/site-packages/tracopt/versioncontrol/svn
+        /var/www.old/html/svn
+        ```
+        ```
+        /data/backups/trac
+        /data/httpd/trac
+        /data/httpd/usage/trac
+        /data/trac
+        /etc/trac
+        /usr/lib/python2.7/site-packages/trac
+        /usr/share/trac
+        ```
 1. Permission to create and populate CABLE-LSM repositories such as https://github.com/CABLE-LSM/CABLE-Trac.
  
-   Ensure that you can use a GitHub userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
+    Ensure that you can use a GitHub userid that is a member of both of the https://github.com/orgs/CABLE-LSM teams [Admins](https://github.com/orgs/CABLE-LSM/teams/Admins) and [devs](https://github.com/orgs/CABLE-LSM/teams/devs). 
 
 ## 2. Communications
 Setting up communications between the migration host, the Trac server host, and GitHub involves setting up SSH keys and configurations. In the case of migrating CABLE Trac from trac.nci.org.au to GitHub, the migration host is Gadi login and the Trac server host is trac.nci.org.au.
@@ -383,123 +383,123 @@ This section describes the use of [Reposurgeon](http://www.catb.org/~esr/reposur
 
 The brief summary of the migration steps given on the [IETF-Ribose Tractive page](https://github.com/ietf-ribose/tractive#migrate-svn) is incomplete and incorrect in parts. 
 1. Step 1 should say `repotool initialize {name-of-repo} {source-vcs-type} {destination-vcs-type}`. 
-   In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
-   ```
-   $ conda_activate
-   $ repotool initialize cable svn git
-   ```
+    In the case of migration of CABLE Trac to GitHub, in the working directory `/g/data/tm70/pcl851/tractive/cable-trac-github`:
+    ```
+    $ conda_activate
+    $ repotool initialize cable svn git
+    ```
 2. In Step 2, the `--branchify` option [was retired after Reposurgeon 4.30](http://www.catb.org/esr/reposurgeon/repository-editing.html), so in the case of migration of CABLE Trac to GitHub, `READ_OPTIONS` remains empty, and the following changes are made to `Makefile`:
-   ```
-   $ diff -ub Makefile ../cable-trac-github/Makefile 
-   --- Makefile    2023-09-28 09:59:03.000000000 +1000
-   +++ ../cable-trac-github/Makefile       2023-09-28 10:12:35.000000000 +1000
-   @@ -34,9 +34,9 @@
-    #
+    ```
+    $ diff -ub Makefile ../cable-trac-github/Makefile 
+    --- Makefile    2023-09-28 09:59:03.000000000 +1000
+    +++ ../cable-trac-github/Makefile       2023-09-28 10:12:35.000000000 +1000
+    @@ -34,9 +34,9 @@
+     #
    
-    EXTRAS = 
-   -REMOTE_URL = svn://svn.debian.org/cable
-   +REMOTE_URL = https://trac.nci.org.au/svn/cable
-    #REMOTE_URL = https://cable.googlecode.com/svn/
-   -CVS_HOST = cable.cvs.sourceforge.net
-   +#CVS_HOST = cable.cvs.sourceforge.net
-    #CVS_HOST = cvs.savannah.gnu.org
-    CVS_MODULE = cable
-    #REMOTE_URL = cvs://$(CVS_HOST)/cable\#$(CVS_MODULE)
-   ``` 
+     EXTRAS = 
+    -REMOTE_URL = svn://svn.debian.org/cable
+    +REMOTE_URL = https://trac.nci.org.au/svn/cable
+     #REMOTE_URL = https://cable.googlecode.com/svn/
+    -CVS_HOST = cable.cvs.sourceforge.net
+    +#CVS_HOST = cable.cvs.sourceforge.net
+     #CVS_HOST = cvs.savannah.gnu.org
+     CVS_MODULE = cable
+     #REMOTE_URL = cvs://$(CVS_HOST)/cable\#$(CVS_MODULE)
+    ``` 
 3. Step 3 is OK.
 4. Step 4 (downloading the Subversion repository in mirror mode) is quite complicated and needs a more detailed description.
-   In the case of migration of CABLE Trac to GitHub, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
+    In the case of migration of CABLE Trac to GitHub, the URL `svn://trac.nci.org.au/svn/cable/` does not work from Gadi login. It fails with (e.g.):
 
-   ```
-   $ svn list svn://trac.nci.org.au/svn/cable
-   svn: E170013: Unable to connect to a repository at URL 'svn://trac.nci.org.au/svn/cable'
-   svn: E000113: Can't connect to host 'trac.nci.org.au': No route to host
-   ```
-   Also, to prevent Subversion from storing plaintext passwords, the file `~/.subversion/servers` must contain (e.g.)
-   ```
-   [groups]
-   ncitrac = trac.nci.org.au
+    ```
+    $ svn list svn://trac.nci.org.au/svn/cable
+    svn: E170013: Unable to connect to a repository at URL 'svn://trac.nci.org.au/svn/cable'
+    svn: E000113: Can't connect to host 'trac.nci.org.au': No route to host
+    ```
+    Also, to prevent Subversion from storing plaintext passwords, the file `~/.subversion/servers` must contain (e.g.)
+    ```
+    [groups]
+    ncitrac = trac.nci.org.au
 
-   [global]
+    [global]
 
-   [ncitrac]
-   username = pcl851
-   store-plaintext-passwords = no
-   ```
-   Once this is done, the URL https://trac.nci.org.au/svn/cable works.
-   ```
-   $ svn list https://trac.nci.org.au/svn/cable
-   Authentication realm: <https://trac.nci.org.au:443> NCI Projects
-   Password for 'pcl851': ******************
+    [ncitrac]
+    username = pcl851
+    store-plaintext-passwords = no
+    ```
+    Once this is done, the URL https://trac.nci.org.au/svn/cable works.
+    ```
+    $ svn list https://trac.nci.org.au/svn/cable
+    Authentication realm: <https://trac.nci.org.au:443> NCI Projects
+    Password for 'pcl851': ******************
 
-   branches/
-   tags/
-   trunk/
-   ```
-   The steps to create the mirror of the Subversion CABLE repository are then:
-   ```
-   $ conda_activate
-   $ svnrdump dump https://trac.nci.org.au/svn/cable >cable.dump
-   $ svnadmin create cable-mirror
-   $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
-   $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
-   $ mkdir -p logs
-   $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee logs/cable-mirror.load.log
-   ```
-   Note that if the `repocutter` command is omitted, the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
-   ```
-   $ grep '\/\.git\/' cable-mirror.load.log |sed 's/\/\.git\/.*/\/.git\//'|sort -u|more
-     * editing path : branches/Users/jxs599/CABLE/dev/2014/ACCESS-offline/PostProcessBin2NCDF-mapped/ACCESS_forcing_pkg/.git/
-     * editing path : branches/Users/jxs599/CABLE/dev/2014/model_analysis1_NetbeansGit/.git/
-     * editing path : branches/Users/jxs599/CABLE/dev/2014/T-DependenceVcmax_svn/python/.git/
-     * editing path : branches/Users/jxs599/CABLE/dev/branches/2014/Research/model_analysis1/.git/
-     * editing path : branches/Users/jxs599/CABLE/Tickets/Ticket49/Ticket49diff_strip.py/.git/
-     * editing path : branches/Users/jxs599/CABLE/tools/CABLE_benchmarking_template/.git/
-     * editing path : branches/Users/mm3972/CABLE_documentation/.git/
-   ```
-   [GitHub and Gitlab do not allow pushes](https://stackoverflow.com/questions/63096268/git-push-failed-with-error-object-hasdotgit-contains-git) if the directory tree being pushed contains a `.git` directory.
-   The error message is generated by `git fsck` and is similar to:
-   ```
-   remote: error: object ...: hasDotgit: contains '.git'
-   remote: fatal: fsck error in packed object
-   ```
-   The [Reposurgeon documentation](http://www.catb.org/esr/reposurgeon/repository-editing.html#_avoid_git_svn_lossage_with_repocutter_filtering) says to use `repocutter` as follows:
-   ```
-   $ repocutter expunge "/.git$"  "/.gitignore$"
-   ```
-   but this actually produces an output dump file identical to the input. The [Repocutter documentation](http://www.catb.org/~esr/reposurgeon/repocutter.html) explains that
+    branches/
+    tags/
+    trunk/
+    ```
+    The steps to create the mirror of the Subversion CABLE repository are then:
+    ```
+    $ conda_activate
+    $ svnrdump dump https://trac.nci.org.au/svn/cable >cable.dump
+    $ svnadmin create cable-mirror
+    $ cp -a cable-mirror/hooks/pre-revprop-change.tmpl cable-mirror/hooks/pre-revprop-change
+    $ repocutter expunge '.git'  '.gitignore' < cable.dump > cable.filtered.dump
+    $ mkdir -p logs
+    $ svnadmin load cable-mirror < cable.filtered.dump 2>&1 | tee logs/cable-mirror.load.log
+    ```
+    Note that if the `repocutter` command is omitted, the load log indicates that some of the Subversion commits for CABLE include `.git` directories:
+    ```
+    $ grep '\/\.git\/' cable-mirror.load.log |sed 's/\/\.git\/.*/\/.git\//'|sort -u|more
+      * editing path : branches/Users/jxs599/CABLE/dev/2014/ACCESS-offline/PostProcessBin2NCDF-mapped/ACCESS_forcing_pkg/.git/
+      * editing path : branches/Users/jxs599/CABLE/dev/2014/model_analysis1_NetbeansGit/.git/
+      * editing path : branches/Users/jxs599/CABLE/dev/2014/T-DependenceVcmax_svn/python/.git/
+      * editing path : branches/Users/jxs599/CABLE/dev/branches/2014/Research/model_analysis1/.git/
+      * editing path : branches/Users/jxs599/CABLE/Tickets/Ticket49/Ticket49diff_strip.py/.git/
+      * editing path : branches/Users/jxs599/CABLE/tools/CABLE_benchmarking_template/.git/
+      * editing path : branches/Users/mm3972/CABLE_documentation/.git/
+    ```
+    [GitHub and Gitlab do not allow pushes](https://stackoverflow.com/questions/63096268/git-push-failed-with-error-object-hasdotgit-contains-git) if the directory tree being pushed contains a `.git` directory.
+    The error message is generated by `git fsck` and is similar to:
+    ```
+    remote: error: object ...: hasDotgit: contains '.git'
+    remote: fatal: fsck error in packed object
+    ```
+    The [Reposurgeon documentation](http://www.catb.org/esr/reposurgeon/repository-editing.html#_avoid_git_svn_lossage_with_repocutter_filtering) says to use `repocutter` as follows:
+    ```
+    $ repocutter expunge "/.git$"  "/.gitignore$"
+    ```
+    but this actually produces an output dump file identical to the input. The [Repocutter documentation](http://www.catb.org/~esr/reposurgeon/repocutter.html) explains that
 
-   > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
+    > In the command descriptions, PATTERN arguments are regular expressions to match pathnames, constrained so that each match must be a path segment or a sequence of path segments; that is, the left end must be either at the start of path or immediately following a /, and the right end must precede a / or be at end of string.
  
 5. Step 5 involves running `make stubmap`.
-   In the case of migration of CABLE Trac to GitHub, the command used is
-   ```
-   $ mkdir -p logs
-   $ make stubmap 2>&1 | tee logs/make-stubmap.log
-   ```
-   so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing as follows.
-   1. Start with the the RTF file, `current_cable_users.rtf` provided by Jhan Srbinovsky.
-   2. On a Macbook, using MacOS TextEdit, [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) as `current_cable_users.txt`.
-   3. Upload this file to the working directory.
-   4. In the working directory, on Gadi login, run
-      ```
-      $ sed '/./{H;$!d} ; x ; s/\ncn:[:]*/ =/' current_cable_users.txt|sort -u > current_cable_users.sorted.txt
-      ```
-      This produces a file that is almost clean enough for further processing.
-   5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, then capitalize and repair names, to produce `current_cable_users.clean.txt`.
-   6. Sort `cable.map` as follows:
-      ```
-      $ cp -a cable.map cable.map.orig
-      $ sort -u cable.map > cable.sorted.map
-      ```
-   7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
-      ```
-      $ conda_activate
-      $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
-      ```
+    In the case of migration of CABLE Trac to GitHub, the command used is
+    ```
+    $ mkdir -p logs
+    $ make stubmap 2>&1 | tee logs/make-stubmap.log
+    ```
+    so that a log file is also created. The resulting `cable.map` file then undergoes postprocessing as follows.
+    1. Start with the the RTF file, `current_cable_users.rtf` provided by Jhan Srbinovsky.
+    2. On a Macbook, using MacOS TextEdit, [convert this file to plain text](https://support.lesley.edu/support/solutions/articles/4000111343-how-to-convert-a-document-into-plain-text-in-textedit-on-a-mac) as `current_cable_users.txt`.
+    3. Upload this file to the working directory.
+    4. In the working directory, on Gadi login, run
+        ```
+        $ sed '/./{H;$!d} ; x ; s/\ncn:[:]*/ =/' current_cable_users.txt|sort -u > current_cable_users.sorted.txt
+        ```
+        This produces a file that is almost clean enough for further processing.
+    5. Use `gvim` to manually clean up `current_cable_users.sorted.txt`: remove the initial blank line, then capitalize and repair names, to produce `current_cable_users.clean.txt`.
+    6. Sort `cable.map` as follows:
+        ```
+        $ cp -a cable.map cable.map.orig
+        $ sort -u cable.map > cable.sorted.map
+        ```
+    7. Use the Python script [format_author_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_author_map.py) to produce the sorted, postprocessed `cable.map` as follows;
+        ```
+        $ conda_activate
+        $ ../bin/format_author_map.py cable.sorted.map current_cable_users.clean.txt >cable.map
+        ```
 
 6. Step 6 involves running `make`.
-   The `make` succeeds, but due to Step 4, it renumbers the commits. Note also that running `make` creates both the stream dump file `cable.svn` and the `cable-git` repository. At this point, the repository is local to Gadi and has not yet been uploaded to GitHub.
+    The `make` succeeds, but due to Step 4, it renumbers the commits. Note also that running `make` creates both the stream dump file `cable.svn` and the `cable-git` repository. At this point, the repository is local to Gadi and has not yet been uploaded to GitHub.
 
 ## 5. Revmap
 The next step in the Trac to GitHub migration process, [as documented by the Tractive page](https://github.com/ietf-ribose/tractive#building-the-trac-revision-to-git-commit-revmap) is generating the RevMap.
@@ -636,89 +636,89 @@ To find all of these owners, create a personal GitHub repository and run `tracti
 In the case of migration of CABLE Trac to GitHub, Stage 2 includes the following steps.
 1. Save a copy of `tractive.config.yaml` as `tractive.config.all.0.yaml`.
 1. Add the following lines to `tractive.config.yaml`:
-   ```
-   ticket:
-       delete_mocked: true
-   ```
-   This is to avoid [the following error](https://github.com/ietf-ribose/tractive/issues/107):
-   ```
-   /g/data/tm70/pcl851/envs/trac/share/rubygems/gems/tractive-1.0.22/lib/tractive/migrator/engine.rb:66:in `initialize': undefined method `[]' for nil:NilClass (NoMethodError)
-         @delete_mocked_tickets = args[:cfg]["ticket"]["delete_mocked"]
-   ```
-   Note: [Newer versions of Tractive have better error messages](https://github.com/ietf-ribose/tractive/pull/109).
+    ```
+    ticket:
+        delete_mocked: true
+    ```
+    This is to avoid [the following error](https://github.com/ietf-ribose/tractive/issues/107):
+    ```
+    /g/data/tm70/pcl851/envs/trac/share/rubygems/gems/tractive-1.0.22/lib/tractive/migrator/engine.rb:66:in `initialize': undefined method `[]' for nil:NilClass (NoMethodError)
+          @delete_mocked_tickets = args[:cfg]["ticket"]["delete_mocked"]
+    ```
+    Note: [Newer versions of Tractive have better error messages](https://github.com/ietf-ribose/tractive/pull/109).
 1. Create the personal https://github.com/penguian/cable-trac repository.
 1. Create a [GitHub user Personal Access Token](https://github.com/settings/tokens) with  `repo` and `user` scopes to allow `tractive` to add issues to the personal repository. 
 1. Edit `tractive.config.yaml` to change `github:` `repo:` to `penguian/cable-trac`, `token:` to the new personal access token,
 and every instance of `username:` to `penguian` (the owner of the personal repository). Save a copy as `tractive.config.personal.1.yaml`.
 1. Run Tractive as follows:
-   ```
-   $ conda_activate
-   (base) tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
-   ``` 
-   This may result in an error such as:
-   ```
-   [2024-01-30 15:18:06] ERROR | Unable to find Github username for srb001@csiro.au this can be set in the config file.
-   ```
-   Each time this error occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above, replacing `personal.1.` with `personal.n.` for each step `n`.
+    ```
+    $ conda_activate
+    (base) tractive --verbose 2>&1 | tee logs/tractive.personal.1.log
+    ``` 
+    This may result in an error such as:
+    ```
+    [2024-01-30 15:18:06] ERROR | Unable to find Github username for srb001@csiro.au this can be set in the config file.
+    ```
+    Each time this error occurs, add the owner as a new user in `tractive.config.yaml` and run Tractive again as above, replacing `personal.1.` with `personal.n.` for each step `n`.
 1. In this case, the users added after two runs are:
-   ```
-   ned@nedhaughton.com:
-     email: ned@nedhaughton.com
-     name: Ned Haughton
-     username: penguian
-   [...]
-   srb001@csiro.au:
-     email: srb001@csiro.au
-     name: Jhan Srbinovsky
-     username: penguian
-   ```
+    ```
+    ned@nedhaughton.com:
+      email: ned@nedhaughton.com
+      name: Ned Haughton
+      username: penguian
+    [...]
+    srb001@csiro.au:
+      email: srb001@csiro.au
+      name: Jhan Srbinovsky
+      username: penguian
+    ```
 1. In this case, the `tractive` command succeeds on the third run.
 1. Run the following command to obtain a list of owners.
-   ```
-   $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 | sort -u > cable.owners.txt
-   ```
-   The resulting file `cable.owners.txt` contains 34 lines.
-   ```
-   $ wc -l cable.owners.txt
-   34 cable.owners.txt
-   ```
+    ```
+    $ grep owner logs/tractive.personal.*.log | cut -d':' -f5 | sort -u > cable.owners.txt
+    ```
+    The resulting file `cable.owners.txt` contains 34 lines.
+    ```
+    $ wc -l cable.owners.txt
+    34 cable.owners.txt
+    ```
 Stage 3 involves reconciling the owners obtained in Stage 2 with the members of the GitHub organization to be used for the organizational repository. In the case of migration of CABLE Trac to GitHub, this organization is CABLE-LSM.
 The problem in this case is that the names provided in `current_cable_users.txt` don't always correspond to the names of users known to GitHub. Luckily, only the 24 members of the `dev` team in CABLE-LSM organization need to be examined. This stage proceeds with the following steps.
 1. Create `tractive.config.owners.yaml`, containing the users that needed to be added to `tractive.config.yaml` in Stage 2.
-   ```
-   $ cat tractive.config.owners.yaml
-     ned@nedhaughton.com:
-       email: ned@nedhaughton.com
-       name: Ned Haughton
-       username: penguian
-     srb001@csiro.au:
-       email: srb001@csiro.au
-       name: Jhan Srbinovsky
-       username: penguian
-   ```
+    ```
+    $ cat tractive.config.owners.yaml
+      ned@nedhaughton.com:
+        email: ned@nedhaughton.com
+        name: Ned Haughton
+        username: penguian
+      srb001@csiro.au:
+        email: srb001@csiro.au
+        name: Jhan Srbinovsky
+        username: penguian
+    ```
 1. Run the following commands to obtain a sorted list of CABLE users from the previously created `tractive.config.users.yaml` and `tractive.config.owners.yaml` as the file `extra_cable_users.txt`.
-   ```
-   $ cat tractive.config.users.yaml tractive.config.owners.yaml >tractive.config.users.owners.yaml
-   $ grep '^  [^ ]' tractive.config.users.owners.yaml|sort >extra_cable_users.txt
-   ```
-   The resulting file contains 127 lines.
-   ```
-   $ wc -l extra_cable_users.txt 
-   127 extra_cable_users.txt
-   ```
+    ```
+    $ cat tractive.config.users.yaml tractive.config.owners.yaml >tractive.config.users.owners.yaml
+    $ grep '^  [^ ]' tractive.config.users.owners.yaml|sort >extra_cable_users.txt
+    ```
+    The resulting file contains 127 lines.
+    ```
+    $ wc -l extra_cable_users.txt 
+    127 extra_cable_users.txt
+    ```
 1. Edit the `current_cable_users.clean.txt` file produced in [4 Reposurgeon](Trac-to-GitHub-migration#4-Reposurgeon) Step 5 to produce the file `current_cable_users.github.txt`, by changing the names of members of the `CABLE-LSM` `dev` team to their GitHub names. The differences are as follows.
-   ```
-   $ diff -y --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt
-   ab7412 = Alison Bennett                                       | ab7412 = Alison C Bennett
-   amu561 = Anna Ukkola                                          | amu561 = aukkola
-   aph502 = Aidan P Heerdegen                                    | aph502 = Aidan Heerdegen
-   jxs599 = Jhan Srbinovsky                                      | jxs599 = JhanSrbinovsky
-   mm3972 = Mengyuan Mu                                          | mm3972 = Mu Mengyuan
-   rk4417 = Ramzi Kutteh                                         | rk4417 = rkutteh
-   rml599 = Rachel Law                                           | rml599 = rml599gh
-   yxw599 = Yingping Wang                                        | yxw599 = yingping Wang
-   zh1263 = Zhongmin Hu                                          | zh1263 = zhongmin2023
-   ```
+    ```
+    $ diff -y --suppress-common-lines current_cable_users.clean.txt current_cable_users.github.txt
+    ab7412 = Alison Bennett                                       | ab7412 = Alison C Bennett
+    amu561 = Anna Ukkola                                          | amu561 = aukkola
+    aph502 = Aidan P Heerdegen                                    | aph502 = Aidan Heerdegen
+    jxs599 = Jhan Srbinovsky                                      | jxs599 = JhanSrbinovsky
+    mm3972 = Mengyuan Mu                                          | mm3972 = Mu Mengyuan
+    rk4417 = Ramzi Kutteh                                         | rk4417 = rkutteh
+    rml599 = Rachel Law                                           | rml599 = rml599gh
+    yxw599 = Yingping Wang                                        | yxw599 = yingping Wang
+    zh1263 = Zhongmin Hu                                          | zh1263 = zhongmin2023
+    ```
 1. Edit `current_cable_users.github.txt` to produce `current_cable_users.github.extra.txt`, by adding owners from `extra_cable_users.txt`
 that correspond to members of the `CABLE-LSM` `dev` team, and also checking against `cable.owners.txt`. The differences are as follows.
    ```
@@ -734,39 +734,39 @@ that correspond to members of the `CABLE-LSM` `dev` team, and also checking agai
                                                                  > yp wang = yingping Wang
    ```
 1. Sort `current_cable_users.github.extra.txt` as follows, to produce `current_cable_users.github.extra.sorted.txt`.
-   ```
-   $ sort -k 3 current_cable_users.github.extra.txt > current_cable_users.github.extra.sorted.txt
+    ```
+    $ sort -k 3 current_cable_users.github.extra.txt > current_cable_users.github.extra.sorted.txt
 1. Edit `cable.map` to produce `cable.github.map`, by changing the names of the `CABLE-LSM` `dev` team to their GitHub names, and adding missing members. The differences are as follows. 
-   ```
-   $ diff -yw --suppress-common-lines cable.map cable.github.map 
-   ab7412 = Alison Bennett <ab7412@nci.org.au>                   | ab7412 = Alison C Bennett <ab7412@nci.org.au>
-   amu561 = Anna Ukkola <amu561@nci.org.au>                      | amu561 = aukkola <amu561@nci.org.au>
-                                                                 > aph502 = Aidan Heerdegen <aph502@nci.org.au>
-   jxs599 = Jhan Srbinovsky <jxs599@nci.org.au>                  | jxs599 = JhanSrbinovsky <jxs599@nci.org.au>
-   mm3972 = Mengyuan Mu <mm3972@nci.org.au>                      | mm3972 = Mu Mengyuan <mm3972@nci.org.au>
-   rk4417 = Ramzi Kutteh <rk4417@nci.org.au>                     | rk4417 = rkutteh <rk4417@nci.org.au>
-   rml599 = Rachel Law <rml599@nci.org.au>                       | rml599 = rml599gh <rml599@nci.org.au>
-   yxw599 = Yingping Wang <yxw599@nci.org.au>                    | yxw599 = yingping Wang <yxw599@nci.org.au>
-                                                                 > zh1263 = zhongmin2023 <zh1263@nci.org.au>
-   ```
+    ```
+    $ diff -yw --suppress-common-lines cable.map cable.github.map 
+    ab7412 = Alison Bennett <ab7412@nci.org.au>                   | ab7412 = Alison C Bennett <ab7412@nci.org.au>
+    amu561 = Anna Ukkola <amu561@nci.org.au>                      | amu561 = aukkola <amu561@nci.org.au>
+                                                                  > aph502 = Aidan Heerdegen <aph502@nci.org.au>
+    jxs599 = Jhan Srbinovsky <jxs599@nci.org.au>                  | jxs599 = JhanSrbinovsky <jxs599@nci.org.au>
+    mm3972 = Mengyuan Mu <mm3972@nci.org.au>                      | mm3972 = Mu Mengyuan <mm3972@nci.org.au>
+    rk4417 = Ramzi Kutteh <rk4417@nci.org.au>                     | rk4417 = rkutteh <rk4417@nci.org.au>
+    rml599 = Rachel Law <rml599@nci.org.au>                       | rml599 = rml599gh <rml599@nci.org.au>
+    yxw599 = Yingping Wang <yxw599@nci.org.au>                    | yxw599 = yingping Wang <yxw599@nci.org.au>
+                                                                  > zh1263 = zhongmin2023 <zh1263@nci.org.au>
+    ```
 1. Run the following commands to set up the Python environment for Tractive and various Python scripts.
-   ```
-   $ conda_activate
-   $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
-   ```
+    ```
+    $ conda_activate
+    $ export PYTHONPATH=$PWD/../bin:$PYTHONPATH
+    ```
 1. Run the following command to use the Python script [format_github_map.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/format_github_map.py) to produce `cable.map`, a Trac to GitHub user map with complete and correct details.
-   ```
-   $ ../bin/format_github_map.py cable.github.map current_cable_users.github.extra.sorted.txt | sort -u > cable.map
-   ```
+    ```
+    $ ../bin/format_github_map.py cable.github.map current_cable_users.github.extra.sorted.txt | sort -u > cable.map
+    ```
 1. Run the following command to use the Python script [create_tractive_users_as_devs.py](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/create_tractive_users_as_devs.py) to create a complete list of CABLE users, including their mapping to `CABLE-LSM` `dev` team members, as the file `tractive.config.users.as-devs.yaml`.
-   ```
-   $ ../bin/create_tractive_users_as_devs.py cable.map >tractive.config.users.as-devs.yaml
-   ```
+    ```
+    $ ../bin/create_tractive_users_as_devs.py cable.map >tractive.config.users.as-devs.yaml
+    ```
 1. Split the previously created `tractive.config.yaml` file and combine it with `tractive.config.users.as-devs.yaml` as follows.
-   ```
-   $ csplit -f tractive.config. tractive.config.yaml '/^users:/' '/^milestones:/';chmod go-rwx tractive.config.00
-   $ cat tractive.config.00 tractive.config.users.as-devs.yaml tractive.config.02 >tractive.config.yaml;chmod go-rwx tractive.config.yaml
-   ```
+    ```
+    $ csplit -f tractive.config. tractive.config.yaml '/^users:/' '/^milestones:/';chmod go-rwx tractive.config.00
+    $ cat tractive.config.00 tractive.config.users.as-devs.yaml tractive.config.02 >tractive.config.yaml;chmod go-rwx tractive.config.yaml
+    ```
 
 ## 10. Running Tractive
 The final step in Trac to GitHub migration is to run Tractive. The [IETF-Ribose Tractive README file](https://github.com/ietf-ribose/tractive#running-tractive) gives a detailed description of how to run Tractive.
@@ -791,40 +791,40 @@ Examples:
 If an attempt is made to upload to GitHub the `cable-git` repository that was created by running the Resposurgeon `make` as per [Section 4](Trac-to-GitHub-migration#4-reposurgeon) above, this is likely to fail because some blobs are too large for GitHub. The repository, including its entire hsitory, needs to be filtered to remove these large blobs.
 
 1. Run the following commands in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login.
-   ```
-   $ conda_activate
-   $ cd cable-git
-   $ git filter-repo --analyze
-   $ cd ..
-   $ sort -n -r cable-git/.git/filter-repo/analysis/path-all-sizes.txt > cable-git-large-files.txt
-   ```
+    ```
+    $ conda_activate
+    $ cd cable-git
+    $ git filter-repo --analyze
+    $ cd ..
+    $ sort -n -r cable-git/.git/filter-repo/analysis/path-all-sizes.txt > cable-git-large-files.txt
+    ```
 1. Copy `cable-git-large-files.txt` to `cable-git-large-files.largest.txt` and edit this file to remove all references to blobs of less than (e.g.) 75 MB in unpacked size.
 1. Run the following command in the `/g/data/tm70/pcl851/tractive/cable-trac-github` directory on Gadi login to produce a sorted list of paths.
-   ```
-   $ cut -c36- cable-git-large-files.largest.txt | sort > cable-git-large-files.largest.sorted.txt
-   ```
+    ```
+    $ cut -c36- cable-git-large-files.largest.txt | sort > cable-git-large-files.largest.sorted.txt
+    ```
 1. Change directory to `/g/data/tm70/pcl851/tractive` and run the following `qsub` command to filter the `cable-git` repository,
-   ```
-   $ qsub bin/cable-git-filter-repo.pbs
-   ```
-   where `cable-git-filter-repo.pbs` is included as [Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs) in this repository.
+    ```
+    $ qsub bin/cable-git-filter-repo.pbs
+    ```
+    where `cable-git-filter-repo.pbs` is included as [Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs](https://github.com/ACCESS-NRI/dev-docs/blob/main/Trac-to-GitHub-migration/bin/cable-git-filter-repo.pbs) in this repository.
 1. The log file `/g/data/tm70/pcl851/tractive/cable-trac-github/logs/cable-git-filter-repo.log` should now contain (e.g.)
-   ```
-   ...
-   aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Color_Data.nc
-   Parsed 8980 commitsHEAD is now at 9303209ff first commit
+    ```
+    ...
+    aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Color_Data.nc
+    Parsed 8980 commitsHEAD is now at 9303209ff first commit
 
-   New history written in 34.49 seconds; now repacking/cleaning...
-   Repacking your repo and cleaning out old unneeded objects
-   Completely finished after 46.58 seconds.
-   aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Data_fix.nc
-   Parsed 8980 commitsHEAD is now at 9303209ff first commit
+    New history written in 34.49 seconds; now repacking/cleaning...
+    Repacking your repo and cleaning out old unneeded objects
+    Completely finished after 46.58 seconds.
+    aa3958/mrd561/CABLE_AUX-dev/offline/CABLE_GSWP3_HGSD_DRT_Surface_Data_fix.nc
+    Parsed 8980 commitsHEAD is now at 9303209ff first commit
 
-   New history written in 20.95 seconds; now repacking/cleaning...
-   Repacking your repo and cleaning out old unneeded objects
-   Completely finished after 30.85 seconds.
-   ...
-   ```
+    New history written in 20.95 seconds; now repacking/cleaning...
+    Repacking your repo and cleaning out old unneeded objects
+    Completely finished after 30.85 seconds.
+    ...
+    ```
 
 
 ## 12. Uploading the Git repository to GitHub

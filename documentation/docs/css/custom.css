@@ -74,6 +74,10 @@
   --code-adm: rgb(var(--code-adm-color)); /* Code admonition (custom) */
   --release-color: 255, 222, 8; /* Release admonition (custom) color */
   --release: rgb(var(--release-color)); /* Release admonition (custom) border */
+  --important-color: 130, 80, 223; /* Important admonition (GitHub alert) color */
+  --important: rgb(var(--important-color)); /* Important admonition (GitHub alert) */
+  --caution-color: 207, 34, 46; /* Caution admonition (GitHub alert) color */
+  --caution: rgb(var(--caution-color)); /* Caution admonition (GitHub alert) */
 }
 
 [data-md-color-scheme="custom-dark"] {
@@ -120,6 +124,8 @@
   --quote-bg: rgba(var(--quote-color),0.05); /* Quote admonition background */
   --code-adm-bg: rgba(var(--code-adm-color),0.05); /* Code admonition (custom) background */
   --release-bg: rgba(var(--release-color), 0.05); /* Release admonition (custom) background */
+  --important-bg: rgba(var(--important-color), 0.05); /* Important admonition (GitHub alert) background */
+  --caution-bg: rgba(var(--caution-color), 0.05); /* Caution admonition (GitHub alert) background */
   --tooltip-background: #272728; /* Tooltip background */
   --tooltip-border-color: #404041; /* Tooltip border color */
 }
@@ -168,6 +174,8 @@
   --quote-bg: rgba(var(--quote-color),0.1); /* Quote admonition background */
   --code-adm-bg: rgba(var(--code-adm-color),0.1); /* Code admonition (custom) background */
   --release-bg: rgba(var(--release-color), 0.1); /* Release admonition (custom) background */
+  --important-bg: rgba(var(--important-color), 0.1); /* Important admonition (GitHub alert) background */
+  --caution-bg: rgba(var(--caution-color), 0.1); /* Caution admonition (GitHub alert) background */
   --tooltip-background: #cbcdd1; /* Tooltip background */
   --tooltip-border-color: #a3a5a9; /* Tooltip border color */
 }
@@ -665,6 +673,40 @@ details.code {
   font-family: "fontawesome" !important;
   content: '\f135' !important;
   color: var(--release) !important;
+}
+
+/* important and caution (GitHub alerts, which Material doesn't style) */
+.important {
+  border-color: var(--important) !important;
+  background-color: var(--important-bg) !important;
+}
+.important > summary {
+  background-color: var(--important-bg) !important;
+}
+.important > summary::after {
+  color: var(--important) !important;
+}
+.important:not(details)::before,
+.important > summary::before {
+  font-family: "fontawesome" !important;
+  content: '\f06a' !important;
+  color: var(--important) !important;
+}
+.caution {
+  border-color: var(--caution) !important;
+  background-color: var(--caution-bg) !important;
+}
+.caution > summary {
+  background-color: var(--caution-bg) !important;
+}
+.caution > summary::after {
+  color: var(--caution) !important;
+}
+.caution:not(details)::before,
+.caution > summary::before {
+  font-family: "fontawesome" !important;
+  content: '\f256' !important;
+  color: var(--caution) !important;
 }
 
 /* =============================================================== 

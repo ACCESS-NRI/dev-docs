@@ -1,0 +1,3 @@
+# Python bytecode (e.g. from the MkDocs hooks)
+__pycache__/
+*.py[cod]
